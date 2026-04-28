@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial; }
+        body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .box { background: white; padding: 30px; border-radius: 10px; width: 320px; border: 1px solid #e0e0e0; }
+        h2 { margin-bottom: 20px; font-size: 20px; color: #222; }
+        label { font-size: 13px; color: #555; display: block; margin-bottom: 4px; }
+        input { width: 100%; padding: 9px 12px; border: 1px solid #ccc; border-radius: 7px; font-size: 14px; margin-bottom: 14px; outline: none; }
+        input:focus { border-color: #4a90e2; }
+        button { width: 100%; padding: 10px; background: #4a90e2; color: white; border: none; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        button:hover { background: #357abd; }
+        .msg { margin-top: 10px; font-size: 13px; padding: 8px; border-radius: 7px; display: none; text-align: center; }
+        .msg.err { background: #fdedec; color: #c0392b; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Enter username">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+    <button onclick="login()">Login</button>
+    <div class="msg" id="msg"></div>
+</div>
+
+<script>
+    function login() {
+      fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value
+        })
+      })
+      .then(res => res.text())
+      .then(msg => {
+        if (msg === 'success') {
+          window.location.href = '/home';   // ← goes to student page
+        } else {
+          const el = document.getElementById('msg');
+          el.textContent = 'Invalid username or password';
+          el.className = 'msg err';
+        }
+      });
+    }
+</script>
+
+</body>
+</html>
+</body>
+</html>
