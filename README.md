@@ -1,180 +1,110 @@
 # Student Management System
 
-A web-based application built using Spring Boot and MySQL to manage student records and perform basic authentication.
+## Overview
 
-The project demonstrates a layered architecture and implements core CRUD operations with a simple login feature.
+The Student Management System is a web application designed to manage student records efficiently. It provides functionality to perform CRUD operations along with features such as search, filtering, pagination, and validation.
 
----
-
-## Features
-
-### Student Management
-
-* Add new student records
-* View all students
-* Update student details
-* Delete student records
-
-### Login System
-
-* User login with username and password
-* Credentials validated using database
+The project follows a structured layered architecture and demonstrates integration between a Spring Boot backend and a dynamic JavaScript-based frontend.
 
 ---
 
-## Architecture Overview
+## Key Features
 
-The application follows standard Spring Boot layering:
-
-* Controller Layer – Handles HTTP requests
-* Service Layer – Contains business logic
-* Repository Layer – Interacts with the database
-* Model Layer – Defines entities (Student, User)
+* Create, update, and delete student records
+* Search functionality with case-insensitive matching
+* Filter records based on gender
+* Pagination for handling large datasets
+* Client-side and server-side validation
+* Dynamic UI updates using Fetch API
 
 ---
 
 ## Technology Stack
 
-* Backend: Spring Boot
-* Database: MySQL
-* ORM: Spring Data JPA
-* Frontend: HTML with basic scripting for API interaction
+### Backend
+
+* Java
+* Spring Boot
+* Spring Data JPA
+* MySQL
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript (Fetch API)
+
+---
+
+## Architecture
+
+The application follows a layered architecture:
+
+```text
+Controller → Service → Repository → Database
+```
+
+* **Controller**: Handles HTTP requests and responses
+* **Service**: Contains business logic
+* **Repository**: Manages database operations using Spring Data JPA
+* **Entity**: Represents the database model
+
+---
+
+## Core Concepts Implemented
+
+* REST API development using Spring Boot
+* Data handling using `@RequestBody`, `@RequestParam`, and `@PathVariable`
+* Pagination using `Page` and `Pageable`
+* Custom query methods in Spring Data JPA
+* Separation of concerns through layered architecture
+* Client-server communication using Fetch API
 
 ---
 
 ## Project Structure
 
-```
-student_management/
-│
-├── src/main/java/student_management/stdb/
-│   ├── controller/
-│   │   ├── StudentController.java
-│   │   └── UserController.java
-│   │
-│   ├── service/
-│   │   ├── StudentService.java
-│   │   └── UserService.java
-│   │
-│   ├── repository/
-│   │   ├── StudentRepository.java
-│   │   └── UserRepository.java
-│   │
-│   ├── model/
-│   │   ├── Student.java
-│   │   └── User.java
-│   │
-│   └── StdbApplication.java
-│
-├── src/main/resources/
-│   ├── templates/
-│   │   └── index.html
-│   └── application.properties
+```text
+src/
+ ├── controller/
+ ├── service/
+ ├── repository/
+ ├── entity/
 ```
 
 ---
 
-## Setup Instructions
+## How to Run
 
-### 1. Clone the repository
+1. Clone the repository:
 
-```bash
-git clone https://github.com/your-username/student_management.git
-cd student_management
-```
+   ```bash
+   git clone https://github.com/ved-1046/student_management.git
+   ```
 
-### 2. Configure MySQL
+2. Open the project in your IDE (IntelliJ recommended)
 
-Create database:
+3. Configure MySQL database in `application.properties`
 
-```sql
-CREATE DATABASE studentdb;
-```
+4. Run the Spring Boot application
 
-Update application.properties:
+5. Open in browser:
 
-```
-spring.datasource.url=jdbc:mysql://localhost:3306/studentdb
-spring.datasource.username=root
-spring.datasource.password=yourpassword
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-```
-
-### 3. Run the application
-
-Run:
-
-```
-StdbApplication.java
-```
-
-### 4. Access the application
-
-Open in browser:
-
-```
-http://localhost:8080
-```
-
----
-
-## API Endpoints
-
-### Student APIs
-
-| Method | Endpoint     | Description      |
-| ------ | ------------ | ---------------- |
-| POST   | /add         | Add new student  |
-| GET    | /students    | Get all students |
-| PUT    | /update/{id} | Update student   |
-| DELETE | /delete/{id} | Delete student   |
-
-### Login API
-
-| Method | Endpoint | Description       |
-| ------ | -------- | ----------------- |
-| POST   | /login   | Authenticate user |
-
----
-
-## Sample Request (Login)
-
-```json
-{
-  "username": "admin",
-  "password": "123"
-}
-```
-
----
-
-## Limitations
-
-* Passwords are stored in plain text
-* No session or token-based authentication
-* Login is for demonstration purposes only
+   ```
+   http://localhost:8080
+   ```
 
 ---
 
 ## Future Enhancements
 
-* Implement secure authentication using Spring Security
-* Add password encryption
-* Add user registration
-* Improve UI
-* Add search and filtering
-* Pagination support
+* Implementation of authentication and authorization
+* Integration of Spring Security
+* Global exception handling
+* UI improvements
 
 ---
 
 ## Author
 
 Vedika Tamshetti
-
----
-
-## Summary
-
-This project demonstrates CRUD operations using Spring Boot, database integration with MySQL, REST API development, and layered architecture design.
